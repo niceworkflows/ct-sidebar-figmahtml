@@ -1,0 +1,11 @@
+{
+  "name": "ct-sidebar-figmahtml",
+  "version": "1.0.0",
+  "description": "Static HTML project with development server",
+  "scripts": {
+    "dev": "npx http-server -p 8000 -o"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

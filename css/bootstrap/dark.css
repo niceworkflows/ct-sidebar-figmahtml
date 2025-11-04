@@ -1,0 +1,1264 @@
+/* Dark mode styles for pro_new.php pricing page */
+
+/* Dark mode color variables matching existing CoinTracking dark theme */
+.bootstrap-main.dark-mode {
+  --dark-bg: #000000;
+  /* --dark-bg: #001c38; */
+  --dark-text: #ffffff;
+  --dark-text-secondary: #eeeeee;
+  --dark-border: #0b2e51;
+  --dark-primary: #3399ff;
+  --dark-card-bg: #0d365f;
+  --dark-hover: #1965af;
+  --dark-success: #28a745;
+  --dark-warning: #ffc107;
+  --dark-info: #17a2b8;
+  --dark-light: #f8f9fa;
+  /* --dark-muted: #6c757d; */
+  --dark-muted: #ffffff;
+}
+
+/* Base dark mode styles */
+.bootstrap-main.dark-mode {
+  background-color: var(--dark-bg);
+}
+
+.bootstrap-main.dark-mode body {
+  color: var(--dark-text);
+  background-color: var(--dark-bg);
+}
+
+/* Main pricing container */
+.bootstrap-main.dark-mode .pricing-container {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+/* Typography */
+.bootstrap-main.dark-mode h1,
+.bootstrap-main.dark-mode h2,
+.bootstrap-main.dark-mode h3,
+.bootstrap-main.dark-mode h4,
+.bootstrap-main.dark-mode h5,
+.bootstrap-main.dark-mode h6 {
+  color: var(--dark-text) !important;
+}
+
+.bootstrap-main.dark-mode p {
+  color: var(--dark-text-secondary);
+}
+
+.bootstrap-main.dark-mode .text-secondary {
+  color: var(--dark-text-secondary) !important;
+}
+
+.bootstrap-main.dark-mode .text-muted {
+  color: var(--dark-muted) !important;
+}
+
+/* Current plan status */
+.bootstrap-main.dark-mode .current-plan-status .d-inline-flex {
+  background-color: var(--dark-card-bg) !important;
+  border-color: var(--dark-border) !important;
+  color: var(--dark-text);
+}
+
+/* Billing tabs */
+.bootstrap-main.dark-mode .billing-tabs-simple {
+  background-color: var(--dark-card-bg);
+  border: 1px solid var(--dark-border);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+.bootstrap-main.dark-mode .billing-tab-label-simple {
+  color: var(--dark-text-secondary);
+  background-color: transparent;
+  border: none;
+}
+
+.bootstrap-main.dark-mode .billing-tab-input:checked + .billing-tab-label-simple {
+  background-color: var(--dark-primary);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .billing-tab-label-simple:hover {
+  background-color: var(--dark-hover);
+  color: var(--dark-text);
+}
+
+/* Pricing cards */
+.bootstrap-main.dark-mode .card {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .card-body {
+  background-color: var(--dark-card-bg);
+}
+
+.bootstrap-main.dark-mode .card.border-primary {
+  border-color: var(--dark-primary) !important;
+}
+
+.bootstrap-main.dark-mode .card.border-success {
+  border-color: var(--dark-success) !important;
+}
+
+.bootstrap-main.dark-mode .card.border-warning {
+  border-color: var(--dark-warning) !important;
+}
+
+/* Popular badge */
+.bootstrap-main.dark-mode .popular-badge {
+  background-color: var(--dark-primary);
+  color: var(--dark-text);
+}
+
+/* Buttons */
+.bootstrap-main.dark-mode .btn-primary {
+  background-color: var(--dark-primary);
+  border-color: var(--dark-primary);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .btn-primary:hover {
+  background-color: var(--dark-hover);
+  border-color: var(--dark-hover);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .btn-outline-primary {
+  color: var(--dark-primary);
+  border-color: var(--dark-primary);
+  background-color: transparent;
+}
+
+.bootstrap-main.dark-mode .btn-outline-primary:hover {
+  background-color: var(--dark-primary);
+  border-color: var(--dark-primary);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .btn-secondary {
+  background-color: var(--dark-muted);
+  border-color: var(--dark-muted);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .btn-light {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .btn-outline-secondary {
+  color: var(--dark-text-secondary);
+  border-color: var(--dark-muted);
+  background-color: var(--dark-card-bg);
+}
+
+.bootstrap-main.dark-mode .btn-outline-secondary:hover {
+  background-color: var(--dark-hover);
+  border-color: var(--dark-hover);
+  color: var(--dark-text);
+}
+
+/* Badges */
+.bootstrap-main.dark-mode .badge.bg-light {
+  background-color: var(--dark-card-bg) !important;
+  color: var(--dark-text) !important;
+}
+
+.bootstrap-main.dark-mode .badge.bg-info {
+  background-color: var(--dark-info) !important;
+}
+
+.bootstrap-main.dark-mode .badge.bg-primary {
+  background-color: var(--dark-primary) !important;
+}
+
+.bootstrap-main.dark-mode .badge.bg-warning {
+  background-color: var(--dark-warning) !important;
+  color: #000 !important;
+}
+
+.bootstrap-main.dark-mode .badge.bg-success {
+  background-color: var(--dark-success) !important;
+}
+
+.bootstrap-main.dark-mode .badge.bg-success-subtle {
+  background-color: rgba(40, 167, 69, 0.2) !important;
+  color: var(--dark-success) !important;
+}
+
+.bootstrap-main.dark-mode .badge.text-success-emphasis {
+  color: var(--dark-success) !important;
+}
+
+/* Savings text */
+.bootstrap-main.dark-mode .savings-text {
+  background-color: rgba(40, 167, 69, 0.2) !important;
+  color: var(--dark-success) !important;
+}
+
+/* Feature lists */
+.bootstrap-main.dark-mode .list-unstyled li {
+  color: var(--dark-text-secondary);
+}
+
+/* Compare features section */
+.bootstrap-main.dark-mode .compare-features-section {
+  background-color: var(--dark-bg);
+}
+
+.bootstrap-main.dark-mode .table {
+  --bs-table-bg: var(--dark-card-bg);
+  --bs-table-color: var(--dark-text);
+  --bs-table-border-color: var(--dark-border);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.075);
+}
+
+.bootstrap-main.dark-mode .table th {
+  background-color: var(--dark-card-bg);
+  color: var(--dark-text);
+  border-color: var(--dark-border);
+}
+
+.bootstrap-main.dark-mode .table td {
+  background-color: var(--dark-card-bg);
+  color: var(--dark-text-secondary);
+  border-color: var(--dark-border);
+}
+
+.bootstrap-main.dark-mode .table-responsive {
+  background-color: var(--dark-card-bg);
+}
+
+.bootstrap-main.dark-mode .comparison-table-container {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .tier-selector {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .tier-selector:hover {
+  background-color: var(--dark-hover);
+  border-color: var(--dark-primary);
+}
+
+.bootstrap-main.dark-mode .tier-selector.active {
+  background-color: var(--dark-primary);
+  border-color: var(--dark-primary);
+  color: var(--dark-text);
+}
+
+/* Testimonials section */
+.bootstrap-main.dark-mode .testimonials-section {
+  background-color: var(--dark-bg);
+}
+
+.bootstrap-main.dark-mode .testimonial-card {
+  background-color: var(--dark-card-bg);
+  border: 1px solid var(--dark-border);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .testimonial-stars {
+  color: #ffc107;
+}
+
+.bootstrap-main.dark-mode .testimonial-text {
+  color: var(--dark-text-secondary);
+}
+
+.bootstrap-main.dark-mode .testimonial-author {
+  color: var(--dark-text);
+}
+
+/* FAQ section */
+.bootstrap-main.dark-mode .faq-section {
+  background-color: var(--dark-bg);
+}
+
+.bootstrap-main.dark-mode .accordion {
+  --bs-accordion-bg: var(--dark-card-bg);
+  --bs-accordion-border-color: var(--dark-border);
+  --bs-accordion-color: var(--dark-text);
+  --bs-accordion-btn-bg: var(--dark-card-bg);
+  --bs-accordion-btn-color: var(--dark-text);
+  --bs-accordion-active-bg: var(--dark-card-bg);
+  --bs-accordion-active-color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .accordion-item {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+}
+
+.bootstrap-main.dark-mode .accordion-button {
+  background-color: var(--dark-card-bg);
+  color: var(--dark-text);
+  border-color: var(--dark-border);
+}
+
+.bootstrap-main.dark-mode .accordion-button:not(.collapsed) {
+  background-color: var(--dark-card-bg);
+  color: var(--dark-text);
+  box-shadow: none;
+}
+
+.bootstrap-main.dark-mode .accordion-button:focus {
+  border-color: var(--dark-primary);
+  box-shadow: 0 0 0 0.25rem rgba(51, 153, 255, 0.25);
+}
+
+.bootstrap-main.dark-mode .accordion-button::after {
+  filter: invert(1);
+}
+
+.bootstrap-main.dark-mode .accordion-body {
+  background-color: var(--dark-card-bg);
+  color: var(--dark-text-secondary);
+}
+
+/* Links */
+.bootstrap-main.dark-mode a {
+  color: var(--dark-primary);
+}
+
+.bootstrap-main.dark-mode a:hover {
+  color: var(--dark-hover);
+}
+
+.bootstrap-main.dark-mode .text-decoration-none {
+  text-decoration: none !important;
+}
+
+.bootstrap-main.dark-mode .text-primary {
+  color: var(--dark-primary) !important;
+}
+
+/* Alerts and notifications */
+.bootstrap-main.dark-mode .alert {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .alert-success {
+  background-color: rgba(40, 167, 69, 0.2);
+  border-color: var(--dark-success);
+  color: var(--dark-success);
+}
+
+.bootstrap-main.dark-mode .alert-warning {
+  background-color: rgba(255, 193, 7, 0.2);
+  border-color: var(--dark-warning);
+  color: var(--dark-warning);
+}
+
+.bootstrap-main.dark-mode .alert-info {
+  background-color: rgba(23, 162, 184, 0.2);
+  border-color: var(--dark-info);
+  color: var(--dark-info);
+}
+
+/* Tooltips */
+.bootstrap-main.dark-mode .tooltip .tooltip-inner {
+  background-color: var(--dark-card-bg);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .tooltip .tooltip-arrow::before {
+  border-top-color: var(--dark-card-bg);
+}
+
+/* Dropdown menus */
+.bootstrap-main.dark-mode .dropdown-menu {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+}
+
+.bootstrap-main.dark-mode .dropdown-item {
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .dropdown-item:hover,
+.bootstrap-main.dark-mode .dropdown-item:focus {
+  background-color: var(--dark-hover);
+  color: var(--dark-text);
+}
+
+/* Forms */
+.bootstrap-main.dark-mode .form-control {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .form-control:focus {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-primary);
+  color: var(--dark-text);
+  box-shadow: 0 0 0 0.25rem rgba(51, 153, 255, 0.25);
+}
+
+.bootstrap-main.dark-mode .form-control::placeholder {
+  color: var(--dark-muted);
+}
+
+.bootstrap-main.dark-mode .form-label {
+  color: var(--dark-text);
+}
+
+/* Custom pricing page specific styles */
+.bootstrap-main.dark-mode .pricing-cards-row .card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.bootstrap-main.dark-mode .pricing-cards-row .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 28, 56, 0.3);
+}
+
+/* Price display */
+.bootstrap-main.dark-mode .price-container {
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .transactions {
+  color: var(--dark-text-secondary);
+}
+
+/* Feature checkmarks */
+.bootstrap-main.dark-mode .feature-list img[src*="check.svg"] {
+  filter: brightness(0) saturate(100%) invert(42%) sepia(93%) saturate(1352%) hue-rotate(87deg) brightness(119%) contrast(119%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .bootstrap-main.dark-mode .pricing-cards-row {
+    padding: 0 1rem;
+  }
+
+  .bootstrap-main.dark-mode .card {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Ensure proper contrast for all text elements */
+.bootstrap-main.dark-mode .fw-bold {
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .fw-normal {
+  color: var(--dark-text-secondary);
+}
+
+.bootstrap-main.dark-mode .fs-6 {
+  color: var(--dark-text-secondary);
+}
+
+/* Special handling for plan status indicators */
+.bootstrap-main.dark-mode .badge.text-dark {
+  color: var(--dark-bg) !important;
+}
+
+/* Ensure SVG icons are visible in dark mode */
+.bootstrap-main.dark-mode svg {
+  color: var(--dark-text-secondary);
+}
+
+.bootstrap-main.dark-mode .text-muted svg {
+  color: var(--dark-muted);
+}
+
+/* Mobile Feature Comparison Styles */
+.mobile-feature-comparison {
+  padding: 1rem 0;
+}
+
+.mobile-feature-card {
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.mobile-feature-card .feature-header h5 {
+  color: #212529;
+  font-size: 1.1rem;
+}
+
+.mobile-feature-card .feature-header p {
+  color: #6c757d;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.feature-plans {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.plan-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 0.375rem;
+  border: 1px solid #e9ecef;
+}
+
+.plan-name {
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.875rem;
+}
+
+.plan-value {
+  font-weight: 500;
+  color: #212529;
+  font-size: 0.875rem;
+}
+
+/* Dark mode styles for mobile feature comparison */
+.bootstrap-main.dark-mode .mobile-feature-card {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+}
+
+.bootstrap-main.dark-mode .mobile-feature-card .feature-header h5 {
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .mobile-feature-card .feature-header p {
+  color: var(--dark-text-secondary);
+}
+
+.bootstrap-main.dark-mode .plan-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--dark-border);
+}
+
+.bootstrap-main.dark-mode .plan-name {
+  color: var(--dark-text-secondary);
+}
+
+.bootstrap-main.dark-mode .plan-value {
+  color: var(--dark-text);
+}
+
+.bootstrap-main.dark-mode .header {
+    background-color: var(--dark-bg) !important;
+}
+.bootstrap-main.dark-mode {
+    background: var(--dark-bg);
+}
+
+#tcal, .container-item {
+  background: var(--dark-card-bg);
+}
+
+/* ==================== SIDEBAR APPLICATION DARK MODE ==================== */
+/* Material Design Elevation System - Modern 2024 Best Practice */
+
+body.dark-mode {
+  /* Base Layer - Material Design #121212 */
+  --dm-base: #121212;
+
+  /* Elevation Surfaces (white overlay on base) */
+  --dm-surface-1: #1e1e1e;     /* 1dp elevation (~5% white) */
+  --dm-surface-2: #232323;     /* 2dp elevation (~7% white) */
+  --dm-surface-3: #282828;     /* 3dp elevation (~8% white) */
+  --dm-surface-4: #2c2c2c;     /* 4dp elevation (~9% white) */
+  --dm-elevated: #303030;      /* High elevation (~11% white) */
+
+  /* Text Colors - WCAG AAA Compliant */
+  --dm-text-primary: #ffffff;     /* Primary text - 21:1 contrast */
+  --dm-text-secondary: #b3b3b3;  /* Secondary text */
+  --dm-text-disabled: #666666;   /* Disabled state */
+
+  /* Brand Colors - Desaturated for Dark Mode */
+  --dm-primary: #669df6;              /* Primary blue (desaturated) */
+  --dm-primary-hover: #7baaf7;        /* Hover state */
+  --dm-primary-bg: rgba(102,157,246,0.16);  /* Subtle background */
+
+  /* Semantic Colors - Desaturated */
+  --dm-success: #81c995;   /* Green for success/wallet */
+  --dm-warning: #f9b572;   /* Orange for warnings */
+  --dm-error: #ef9a9a;     /* Red for errors */
+
+  /* Borders & Dividers */
+  --dm-border: #3e3e3e;    /* Subtle borders */
+  --dm-divider: #2a2a2a;   /* Section dividers */
+}
+
+/* ==================== MAIN SIDEBAR (LEFT) ==================== */
+
+body.dark-mode .sidebar-main {
+  background-color: var(--dm-base) !important;
+  border-right: none !important;
+}
+
+body.dark-mode .nav-icon-wrapper {
+  background-color: var(--dm-surface-3) !important;
+}
+
+body.dark-mode .nav-button:hover .nav-icon-wrapper {
+  background-color: var(--dm-surface-4) !important;
+}
+
+body.dark-mode .nav-button.active .nav-icon-wrapper {
+  background-color: rgba(102,157,246,0.24) !important;
+}
+
+body.dark-mode .nav-icon {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .nav-button.active .nav-icon {
+  color: var(--dm-primary) !important;
+}
+
+body.dark-mode .nav-label {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .nav-button.active .nav-label {
+  color: var(--dm-primary) !important;
+}
+
+body.dark-mode .bottom-icon-button {
+  background-color: var(--dm-surface-3) !important;
+}
+
+body.dark-mode .bottom-icon-button:hover {
+  background-color: var(--dm-surface-4) !important;
+}
+
+body.dark-mode .bottom-icon {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .notification-badge {
+  background-color: var(--dm-error) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+/* ==================== ANALYSIS SIDEBAR (RIGHT) ==================== */
+
+body.dark-mode .sidebar-analysis {
+  background-color: var(--dm-base) !important;
+  border-left: 1px solid transparent !important;
+}
+
+body.dark-mode .sidebar-analysis.open {
+  border-left-color: var(--dm-border) !important;
+}
+
+body.dark-mode .analysis-title {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .analysis-icon {
+  color: var(--dm-primary) !important;
+}
+
+body.dark-mode .btn-close-analysis {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .btn-close-analysis:hover {
+  background-color: var(--dm-surface-2) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .analysis-section-header {
+  border-left-color: transparent !important;
+}
+
+body.dark-mode .analysis-section-header:hover {
+  border-left-color: var(--dm-primary) !important;
+  background-color: var(--dm-surface-2);
+}
+
+body.dark-mode .section-title {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .analysis-section-header [data-lucide],
+body.dark-mode .chevron {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .analysis-item {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .analysis-item:hover {
+  background-color: var(--dm-surface-2) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .analysis-item.active {
+  background-color: var(--dm-primary-bg) !important;
+  color: var(--dm-primary) !important;
+}
+
+/* ==================== MAIN CONTENT AREA ==================== */
+
+body.dark-mode .main-content-wrapper {
+  background-color: var(--dm-base) !important;
+}
+
+body.dark-mode .content-card {
+  background-color: var(--dm-surface-2) !important;
+}
+
+body.dark-mode .content-inner {
+  color: var(--dm-text-primary);
+}
+
+body.dark-mode .page-heading,
+body.dark-mode .page-content h1,
+body.dark-mode .page-content h2,
+body.dark-mode .page-content h3 {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .text-muted {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ==================== POPUP MENUS (BASE) ==================== */
+
+body.dark-mode .popup-menu {
+  background-color: transparent !important;
+}
+
+body.dark-mode .popup-menu-content {
+  background-color: var(--dm-surface-3) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+  border-radius: 20px !important;
+}
+
+body.dark-mode .popup-menu-header {
+  color: var(--dm-text-primary) !important;
+  border-bottom-color: var(--dm-divider) !important;
+}
+
+body.dark-mode .popup-menu-item {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .popup-menu-item span {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .popup-menu-item:hover {
+  background-color: var(--dm-surface-4) !important;
+}
+
+body.dark-mode .popup-menu-item [data-lucide],
+body.dark-mode .popup-menu-item i,
+body.dark-mode .popup-menu-item svg {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .popup-menu-footer {
+  border-top-color: var(--dm-divider) !important;
+}
+
+/* ==================== USER MENU (ACCOUNT) ==================== */
+
+body.dark-mode .user-menu-content {
+  border-radius: 20px !important;
+}
+
+body.dark-mode .user-menu-profile {
+  background-color: transparent;
+  border-bottom-color: var(--dm-divider) !important;
+}
+
+body.dark-mode .user-menu-name {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .user-menu-email {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .user-menu-upgrade {
+  background-color: transparent;
+}
+
+body.dark-mode .upgrade-card {
+  background-color: var(--dm-primary-bg) !important;
+  border: 1px solid var(--dm-border);
+}
+
+body.dark-mode .upgrade-text {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .upgrade-text strong {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .btn-upgrade {
+  background-color: var(--dm-primary) !important;
+  color: var(--dm-text-primary) !important;
+  border: none !important;
+}
+
+body.dark-mode .btn-upgrade:hover {
+  background-color: var(--dm-primary-hover) !important;
+}
+
+body.dark-mode .btn-upgrade [data-lucide],
+body.dark-mode .btn-upgrade i,
+body.dark-mode .btn-upgrade svg {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .upgrade-price {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ==================== NOTIFICATIONS MENU ==================== */
+
+body.dark-mode .notifications-content {
+  border-radius: 20px !important;
+}
+
+body.dark-mode .notifications-header {
+  border-bottom-color: var(--dm-divider) !important;
+}
+
+body.dark-mode .notifications-title {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .notification-count {
+  background-color: var(--dm-primary) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .notifications-list {
+  background-color: transparent;
+}
+
+body.dark-mode .notification-item {
+  border-bottom-color: var(--dm-divider) !important;
+  background-color: transparent;
+}
+
+body.dark-mode .notification-item:hover {
+  background-color: var(--dm-surface-4) !important;
+}
+
+body.dark-mode .notification-item.read {
+  opacity: 0.6;
+}
+
+body.dark-mode .notification-dot {
+  background-color: var(--dm-text-disabled);
+}
+
+body.dark-mode .notification-dot.api {
+  background-color: var(--dm-primary) !important;
+}
+
+body.dark-mode .notification-dot.wallet {
+  background-color: var(--dm-success) !important;
+}
+
+body.dark-mode .notification-message {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .notification-meta {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .notifications-footer {
+  border-top-color: var(--dm-divider) !important;
+  background-color: transparent;
+}
+
+body.dark-mode .btn-view-all {
+  color: var(--dm-text-primary) !important;
+  background-color: transparent;
+}
+
+body.dark-mode .btn-view-all:hover {
+  background-color: var(--dm-surface-4) !important;
+}
+
+body.dark-mode .btn-mark-read {
+  color: var(--dm-text-secondary) !important;
+  background-color: transparent;
+}
+
+body.dark-mode .btn-mark-read:hover {
+  background-color: var(--dm-surface-4) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .btn-mark-read [data-lucide],
+body.dark-mode .btn-mark-read i,
+body.dark-mode .btn-mark-read svg {
+  color: var(--dm-primary) !important;
+}
+
+/* ==================== TOOLS MENU ==================== */
+
+body.dark-mode .tools-content {
+  background-color: transparent;
+  border-radius: 20px !important;
+}
+
+body.dark-mode .tools-grid {
+  background-color: transparent;
+}
+
+body.dark-mode .tools-grid-item {
+  color: var(--dm-text-primary) !important;
+  background-color: transparent;
+}
+
+body.dark-mode .tools-grid-item:hover {
+  background-color: var(--dm-surface-4) !important;
+}
+
+body.dark-mode .tools-grid-icon {
+  color: var(--dm-primary) !important;
+}
+
+body.dark-mode .tools-grid-label {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ==================== HELP MENU (QUESTION MARK) ==================== */
+
+body.dark-mode .help-menu-popup {
+  background-color: transparent !important;
+}
+
+body.dark-mode .help-menu-content {
+  background-color: var(--dm-surface-3) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 16px !important;
+}
+
+body.dark-mode .help-menu-items {
+  background-color: transparent !important;
+}
+
+body.dark-mode .help-menu-item {
+  background-color: transparent !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .help-menu-item span {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .help-menu-item span:not(.help-badge) {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .help-menu-item:hover {
+  background-color: var(--dm-surface-4) !important;
+}
+
+body.dark-mode .help-menu-item [data-lucide],
+body.dark-mode .help-menu-item i,
+body.dark-mode .help-menu-item svg {
+  color: var(--dm-primary) !important;
+}
+
+body.dark-mode .help-badge {
+  background-color: var(--dm-error) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+/* ==================== LANGUAGE SUBMENU ==================== */
+
+body.dark-mode .language-submenu {
+  background-color: var(--dm-surface-3) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.dark-mode .language-submenu .popup-menu-content {
+  background-color: transparent;
+  border-radius: 12px;
+}
+
+body.dark-mode .language-submenu-list {
+  background-color: transparent;
+}
+
+body.dark-mode .language-submenu-item {
+  color: var(--dm-text-primary) !important;
+  border-bottom-color: var(--dm-divider) !important;
+}
+
+body.dark-mode .language-submenu-item span {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .language-submenu-item:hover {
+  background-color: var(--dm-surface-4) !important;
+}
+
+body.dark-mode .language-submenu-item.active {
+  background-color: var(--dm-primary-bg) !important;
+  color: var(--dm-primary) !important;
+}
+
+body.dark-mode .language-submenu-item.active span {
+  color: var(--dm-primary) !important;
+}
+
+/* ==================== NOTIFICATION BANNERS ==================== */
+
+body.dark-mode .notification-banner {
+  background-color: transparent !important;
+}
+
+body.dark-mode .banner-content {
+  background-color: var(--dm-surface-2) !important;
+  border: 1px solid var(--dm-border) !important;
+}
+
+body.dark-mode .banner-icon-svg {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .banner-message,
+body.dark-mode #bannerText {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .banner-btn-action {
+  background-color: var(--dm-primary) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .banner-btn-action:hover {
+  background-color: var(--dm-primary-hover) !important;
+}
+
+body.dark-mode .banner-btn-close {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .banner-btn-close:hover {
+  background-color: var(--dm-surface-3) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+/* ==================== FULL SERVICE CARD ==================== */
+
+body.dark-mode .full-service-card {
+  background-color: var(--dm-surface-3) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.dark-mode .full-service-header {
+  background-color: transparent;
+}
+
+body.dark-mode .full-service-icon {
+  background-color: var(--dm-primary-bg) !important;
+  color: var(--dm-primary) !important;
+}
+
+body.dark-mode .full-service-title {
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .full-service-content {
+  background-color: transparent;
+}
+
+body.dark-mode .full-service-content p {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .full-service-cta {
+  background-color: var(--dm-primary) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .full-service-cta:hover {
+  background-color: var(--dm-primary-hover) !important;
+}
+
+body.dark-mode .full-service-close {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .full-service-close:hover {
+  background-color: var(--dm-surface-4) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+/* ==================== SCROLLBARS ==================== */
+
+body.dark-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+  background: var(--dm-surface-1);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: var(--dm-text-disabled);
+  border-radius: 4px;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: var(--dm-text-secondary);
+}
+
+/* ==================== MENU BACKDROP ==================== */
+
+body.dark-mode .menu-backdrop {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+body.dark-mode .sidebar-backdrop {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* ==================== MOBILE & TABLET DARK MODE ==================== */
+
+/* Mobile Header */
+body.dark-mode .mobile-header {
+  background-color: var(--dm-surface-1) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+body.dark-mode .mobile-icon-btn {
+  background-color: var(--dm-surface-2) !important;
+}
+
+body.dark-mode .mobile-icon-btn:hover {
+  background-color: var(--dm-surface-3) !important;
+}
+
+body.dark-mode .mobile-icon-btn i,
+body.dark-mode .mobile-icon-btn svg {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* Mobile Bottom Navigation */
+body.dark-mode .mobile-bottom-nav {
+  background-color: var(--dm-surface-1) !important;
+  border-top-color: var(--dm-border) !important;
+}
+
+body.dark-mode .mobile-nav-item {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .mobile-nav-item.active {
+  color: var(--dm-primary) !important;
+}
+
+body.dark-mode .mobile-nav-item i,
+body.dark-mode .mobile-nav-item svg {
+  color: inherit;
+}
+
+/* Hamburger Button */
+body.dark-mode .hamburger-btn {
+  background-color: var(--dm-surface-2) !important;
+  border-color: var(--dm-border) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .hamburger-btn:hover {
+  background-color: var(--dm-surface-3) !important;
+}
+
+body.dark-mode .hamburger-btn i,
+body.dark-mode .hamburger-btn svg {
+  color: var(--dm-text-primary) !important;
+}
+
+/* Banner Demo Controls */
+body.dark-mode .banner-demo-controls {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-border) !important;
+}
+
+body.dark-mode .banner-demo-controls button {
+  background-color: var(--dm-surface-3) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .banner-demo-controls button:hover {
+  background-color: var(--dm-primary) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .banner-demo-controls button:last-child {
+  color: var(--dm-text-secondary) !important;
+}
+
+body.dark-mode .banner-demo-controls button:last-child:hover {
+  background-color: rgba(239, 154, 154, 0.2) !important;
+  color: var(--dm-error) !important;
+}
+
+/* Mobile Menu Close Button - matches analysis sidebar style */
+body.dark-mode .mobile-menu-close {
+  background-color: transparent !important;
+}
+
+body.dark-mode .mobile-menu-close:hover {
+  background-color: var(--dm-surface-2) !important;
+}
+
+body.dark-mode .mobile-menu-close i,
+body.dark-mode .mobile-menu-close svg {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* Mobile Popup Menus - Full Screen */
+body.dark-mode .popup-menu {
+  background: var(--dm-base) !important;
+}
+
+body.dark-mode .popup-menu-content {
+  background: var(--dm-base) !important;
+}
+
+/* Language Menu Header */
+body.dark-mode .language-menu-header {
+  border-bottom-color: var(--dm-border) !important;
+}
+
+body.dark-mode .language-menu-header h3 {
+  color: var(--dm-text-primary) !important;
+}

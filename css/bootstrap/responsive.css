@@ -1,0 +1,548 @@
+/* ==================== RESPONSIVE DESIGN - MOBILE & TABLET ==================== */
+/* Mobile-First Responsive Design for CoinTracking Sidebar Application */
+
+/* ==================== BREAKPOINTS ==================== */
+/*
+  Mobile: < 768px (phones)
+  Tablet: 768px - 1024px (tablets, small laptops)
+  Desktop: > 1024px (current default behavior)
+*/
+
+/* ==================== MOBILE HEADER (< 768px) ==================== */
+
+.mobile-header {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: white;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+}
+
+.mobile-logo {
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: 32px;
+  cursor: pointer;
+}
+
+.mobile-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.mobile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #ecf0f5;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.mobile-icon-btn:hover {
+  background-color: #d9e1ea;
+}
+
+.mobile-icon-btn i,
+.mobile-icon-btn svg {
+  width: 20px;
+  height: 20px;
+  color: #0B253E;
+}
+
+.mobile-icon-btn .notification-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* ==================== MOBILE BOTTOM NAVIGATION (< 768px) ==================== */
+
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: white;
+  border-top: 1px solid #E5E7EB;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 999;
+  padding: 0;
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  color: #6b7a8e;
+  padding: 8px 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.mobile-nav-item.active {
+  color: #388BF3;
+}
+
+.mobile-nav-item i,
+.mobile-nav-item svg {
+  width: 24px;
+  height: 24px;
+}
+
+.mobile-nav-item span {
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ==================== HAMBURGER BUTTON (TABLET) ==================== */
+
+.hamburger-btn {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #E5E7EB;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1002;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s;
+}
+
+.hamburger-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.hamburger-btn i,
+.hamburger-btn svg {
+  width: 24px;
+  height: 24px;
+  color: #0B253E;
+}
+
+/* Sidebar backdrop for tablet */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-backdrop.show {
+  display: block;
+  opacity: 1;
+}
+
+/* ==================== MOBILE STYLES (< 768px) ==================== */
+
+@media (max-width: 767px) {
+  /* Show mobile components */
+  .mobile-header {
+    display: flex;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+  }
+
+  /* Hide desktop sidebar */
+  .sidebar-main {
+    display: none !important;
+  }
+
+  /* Adjust main content for mobile header + bottom nav */
+  .main-content-wrapper {
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+
+  /* Content cards optimization */
+  .content-card {
+    margin: 12px !important;
+    padding: 20px !important;
+    border-radius: 16px !important;
+    min-height: auto !important;
+  }
+
+  .page-heading,
+  .page-content h1 {
+    font-size: 24px !important;
+  }
+
+  /* Analysis Sidebar: Full-screen modal */
+  .sidebar-analysis {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1010;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-analysis.open {
+    transform: translateY(0);
+    border-left: none !important;
+  }
+
+  .analysis-content {
+    width: 100%;
+    padding-bottom: 80px; /* Extra space for gestures */
+  }
+
+  /* Popup Menus: Full-screen overlay like analysis sidebar */
+  .popup-menu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    z-index: 1050 !important;
+    background: white !important;
+    padding: 0 !important;
+    transform: translateY(100%) !important;
+    transition: transform 0.3s ease !important;
+  }
+
+  .popup-menu.show {
+    transform: translateY(0) !important;
+  }
+
+  .popup-menu-content {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-top: 60px !important;
+  }
+
+  /* Mobile menu close button - matches analysis sidebar style */
+  .mobile-menu-close {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .mobile-menu-close {
+      display: flex;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      z-index: 1051;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .mobile-menu-close:hover {
+      background-color: #f3f4f6;
+    }
+
+    .mobile-menu-close i {
+      width: 20px;
+      height: 20px;
+      color: #6b7280;
+    }
+  }
+
+  /* Tools grid: 3 columns on mobile */
+  .tools-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+    padding: 16px !important;
+  }
+
+  .tools-grid-item {
+    min-height: 80px !important;
+    font-size: 12px !important;
+  }
+
+  .tools-grid-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .tools-grid-label {
+    font-size: 11px !important;
+  }
+
+  /* Language submenu: Full screen with natural scrolling */
+  .language-submenu.show {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  .language-submenu .popup-menu-content {
+    max-height: none !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+  }
+
+  .language-menu-header {
+    display: block !important;
+    border-bottom: 1px solid #E5E7EB !important;
+  }
+
+  .language-submenu-list {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-bottom: 80px !important;
+  }
+
+  /* Help menu: Full-screen overlay */
+  .help-menu-popup {
+    top: 0 !important;
+    bottom: 0 !important;
+  }
+
+  /* Touch target optimization */
+  .nav-icon-wrapper,
+  .bottom-icon-button {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .popup-menu-item,
+  .analysis-item,
+  .help-menu-item,
+  .language-submenu-item {
+    min-height: 48px !important;
+    padding: 12px 16px !important;
+  }
+
+  /* Notification banner positioning - pushes content down */
+  .notification-banner {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    z-index: 999 !important;
+    background: transparent !important;
+  }
+
+  .banner-content {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    padding: 10px 16px !important;
+    gap: 10px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    padding-right: 40px !important;
+  }
+
+  .banner-icon {
+    flex-shrink: 0 !important;
+  }
+
+  .banner-message {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    flex: 1 !important;
+  }
+
+  .banner-action {
+    flex-shrink: 0 !important;
+  }
+
+  .banner-btn-action {
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+
+  .banner-btn-close {
+    position: absolute !important;
+    top: 50% !important;
+    right: 12px !important;
+    transform: translateY(-50%) !important;
+    padding: 4px !important;
+  }
+
+  .banner-btn-close i {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  /* Full-service card - compact on mobile */
+  .full-service-card {
+    right: 16px !important;
+    top: 72px !important;
+    width: calc(100% - 32px) !important;
+    max-width: 280px !important;
+    padding: 16px !important;
+  }
+
+  .full-service-header {
+    margin-bottom: 12px !important;
+    gap: 10px !important;
+  }
+
+  .full-service-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .full-service-icon i {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .full-service-title {
+    font-size: 15px !important;
+  }
+
+  .full-service-content {
+    margin-bottom: 12px !important;
+  }
+
+  .full-service-content p {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  .full-service-cta {
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+  }
+
+  /* Floating buttons */
+  .chatbot-button {
+    bottom: 80px !important;
+    right: 16px !important;
+  }
+
+  .help-button {
+    bottom: 144px !important;
+    right: 16px !important;
+  }
+
+  /* Banner demo controls (use case buttons) */
+  .banner-demo-controls {
+    bottom: 50% !important; /* Vertically centered */
+    left: 50% !important;
+    transform: translate(-50%, 50%) !important;
+  }
+}
+
+/* ==================== DESKTOP STYLES (>= 768px) ==================== */
+/* This must come AFTER mobile styles to override them properly */
+
+@media (min-width: 768px) {
+  /* Desktop: Analysis sidebar works inline, expanding from 0 to 270px */
+  .sidebar-analysis {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 0 !important;
+    max-width: none !important;
+    height: 100vh !important;
+    transform: none !important;
+    transition: width 0.3s ease, border-color 0.3s ease !important;
+    z-index: auto !important;
+    background-color: white !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+    border-left: 1px solid transparent !important;
+  }
+
+  .sidebar-analysis.open {
+    width: 270px !important;
+    border-color: var(--ct-border-gray) !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide mobile-specific elements */
+  .mobile-header {
+    display: none !important;
+  }
+
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+
+  .hamburger-btn {
+    display: none !important;
+  }
+}
+
+/* ==================== LANDSCAPE ORIENTATION ==================== */
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .mobile-header {
+    height: 48px;
+  }
+
+  .mobile-bottom-nav {
+    height: 56px;
+  }
+
+  .main-content-wrapper {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .content-card {
+    padding: 16px !important;
+  }
+
+  .popup-menu-content {
+    max-height: 50vh;
+  }
+}

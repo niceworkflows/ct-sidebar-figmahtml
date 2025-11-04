@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinTracking Help Widget - Integration Guide</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f6f7;
+        }
+        h1 {
+            color: #0B253E;
+            border-bottom: 2px solid #388BF3;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #388BF3;
+            margin-top: 30px;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        .code-block code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .highlight {
+            background: #388BF3;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .info-box {
+            background: #e4eeff;
+            border-left: 4px solid #388BF3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        ul {
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        .api-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 CoinTracking Help Widget - Integration Guide</h1>
+
+    <div class="info-box">
+        <strong>Quick Start:</strong> The Help Widget is a completely self-contained module that can be added to any page with just 3 lines of code. No dependencies, no conflicts, just drop it in and it works!
+    </div>
+
+    <h2>📦 What's Included</h2>
+    <ul>
+        <li><strong>help-widget.css</strong> - All styles (namespaced with ct-help-*)</li>
+        <li><strong>help-widget.js</strong> - Complete JavaScript module</li>
+        <li><strong>3 Agent Images</strong> - jsc.jpg, hd.jpg, ama.jpg</li>
+    </ul>
+
+    <h2>🔧 Basic Integration</h2>
+    <p>Add these 3 lines just before the closing <code>&lt;/body&gt;</code> tag:</p>
+
+    <div class="code-block">
+        <code>
+&lt;!-- CoinTracking Help Widget - START --&gt;<br>
+&lt;link rel="stylesheet" href="css/bootstrap/help-widget.css"&gt;<br>
+&lt;div id="ct-help-widget-container"&gt;&lt;/div&gt;<br>
+&lt;script src="js/help-widget.js"&gt;&lt;/script&gt;<br>
+&lt;!-- CoinTracking Help Widget - END --&gt;
+        </code>
+    </div>
+
+    <h2>🎨 Features</h2>
+    <ul>
+        <li>✅ <strong>Floating "Need Help?" button</strong> with 3 expert avatars</li>
+        <li>✅ <strong>Sliding panel from right</strong> (380px wide)</li>
+        <li>✅ <strong>3 pricing packages</strong> displayed in header</li>
+        <li>✅ <strong>AI Assistant card</strong> with online status indicator</li>
+        <li>✅ <strong>Video embed</strong> explaining services</li>
+        <li>✅ <strong>Dark mode support</strong> (automatically detects body.dark-mode)</li>
+        <li>✅ <strong>Fully responsive</strong> (mobile, tablet, desktop)</li>
+        <li>✅ <strong>ESC key to close</strong></li>
+        <li>✅ <strong>Remembers if user closed</strong> (24 hours)</li>
+    </ul>
+
+    <h2>⚙️ Configuration Options</h2>
+    <p>You can customize the widget by modifying the config object in help-widget.js:</p>
+
+    <div class="code-block">
+        <code>
+// In help-widget.js, line 14<br>
+config: {<br>
+&nbsp;&nbsp;closeRememberDuration: 24 * 60 * 60 * 1000, // How long to hide after close<br>
+&nbsp;&nbsp;videoUrl: 'https://your-video-url.com',<br>
+&nbsp;&nbsp;calendlyUrl: 'https://your-calendly-url.com'<br>
+}
+        </code>
+    </div>
+
+    <h2>📱 Responsive Breakpoints</h2>
+    <ul>
+        <li><strong>Mobile:</strong> &lt; 768px - Full width panel</li>
+        <li><strong>Tablet:</strong> 768px - 1024px - 380px panel</li>
+        <li><strong>Desktop:</strong> &gt; 1024px - 380px panel</li>
+    </ul>
+
+    <h2>🔌 JavaScript API</h2>
+    <div class="api-section">
+        <p>The widget exposes a global <code>CTHelpWidget</code> object with these methods:</p>
+
+        <div class="code-block">
+            <code>
+// Open the help panel<br>
+CTHelpWidget.open();<br><br>
+
+// Close the help panel<br>
+CTHelpWidget.close();<br><br>
+
+// Toggle open/closed<br>
+CTHelpWidget.toggle();<br><br>
+
+// Destroy and remove the widget<br>
+CTHelpWidget.destroy();<br><br>
+
+// Re-initialize (if destroyed)<br>
+CTHelpWidget.init();
+            </code>
+        </div>
+    </div>
+
+    <h2>🎯 Advanced Integration</h2>
+
+    <h3>Option 1: Delayed Initialization</h3>
+    <div class="code-block">
+        <code>
+&lt;script&gt;<br>
+// Show help widget after 5 seconds<br>
+setTimeout(function() {<br>
+&nbsp;&nbsp;CTHelpWidget.open();<br>
+}, 5000);<br>
+&lt;/script&gt;
+        </code>
+    </div>
+
+    <h3>Option 2: Custom Trigger</h3>
+    <div class="code-block">
+        <code>
+&lt;button onclick="CTHelpWidget.toggle()"&gt;Get Help&lt;/button&gt;
+        </code>
+    </div>
+
+    <h3>Option 3: Conditional Display</h3>
+    <div class="code-block">
+        <code>
+&lt;script&gt;<br>
+// Only show for logged-in users<br>
+if (userIsLoggedIn) {<br>
+&nbsp;&nbsp;CTHelpWidget.init();<br>
+}<br>
+&lt;/script&gt;
+        </code>
+    </div>
+
+    <h2>🌙 Dark Mode</h2>
+    <p>The widget automatically adapts to dark mode when the body has class <code>dark-mode</code>:</p>
+    <div class="code-block">
+        <code>
+&lt;body class="dark-mode"&gt;<br>
+&nbsp;&nbsp;&lt;!-- Widget will use dark theme automatically --&gt;<br>
+&lt;/body&gt;
+        </code>
+    </div>
+
+    <h2>📊 Analytics Integration</h2>
+    <p>The widget tracks these events (if Google Analytics is present):</p>
+    <ul>
+        <li><code>help_panel_opened</code> - When panel opens</li>
+        <li><code>help_panel_closed</code> - When panel closes</li>
+        <li><code>cta_clicked</code> - When CTA button is clicked</li>
+        <li><code>action_clicked</code> - When action links are clicked</li>
+        <li><code>chat_opened</code> - When chat is initiated</li>
+    </ul>
+
+    <h2>🚨 Important Notes</h2>
+    <div class="warning-box">
+        <ul>
+            <li>Ensure the agent images are in the correct path: <code>assets/jsc.jpg</code>, <code>assets/hd.jpg</code>, <code>assets/ama.jpg</code></li>
+            <li>The widget uses Bootstrap classes but doesn't require Bootstrap to be loaded</li>
+            <li>All CSS classes are namespaced with <code>ct-help-*</code> to avoid conflicts</li>
+            <li>The widget container ID must be <code>ct-help-widget-container</code></li>
+        </ul>
+    </div>
+
+    <h2>🔄 Migration from Existing Code</h2>
+    <p>If you're replacing an existing help system:</p>
+    <ol>
+        <li>Remove old help-related HTML, CSS, and JavaScript</li>
+        <li>Add the 3 integration lines shown above</li>
+        <li>Update image paths if needed</li>
+        <li>Customize the config object if needed</li>
+        <li>Test on mobile, tablet, and desktop</li>
+    </ol>
+
+    <h2>💡 Pro Tips</h2>
+    <ul>
+        <li>🎯 The widget remembers when users close it for 24 hours</li>
+        <li>🎨 Customize colors by modifying CSS variables in help-widget.css</li>
+        <li>📱 Test on real devices for best mobile experience</li>
+        <li>🚀 Load the widget asynchronously for better performance</li>
+        <li>🔒 The widget is completely self-contained - no global pollution</li>
+    </ul>
+
+    <h2>📞 Support</h2>
+    <p>For questions or issues with the widget integration, please contact the development team.</p>
+
+    <div class="info-box">
+        <strong>Ready to integrate?</strong> Just copy the 3 lines of code above and paste them into your page. The widget will automatically initialize and display the floating help button!
+    </div>
+
+</body>
+</html>

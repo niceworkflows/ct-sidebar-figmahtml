@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinTracking - AI</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap/style.min.css">
+
+    <!-- CoinTracking Global Styles -->
+    <link rel="stylesheet" href="css/bootstrap/main.css">
+
+    <!-- Dark Mode Support -->
+    <link rel="stylesheet" href="css/bootstrap/dark.css">
+
+    <!-- Component Specific Styles -->
+    <link rel="stylesheet" href="css/bootstrap/component.css">
+
+    <!-- Responsive Design (Mobile & Tablet) -->
+    <link rel="stylesheet" href="css/bootstrap/responsive.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Mobile Header (visible < 768px) -->
+    <div class="mobile-header">
+        <button class="mobile-logo" onclick="navigateTo('dashboard')">
+            <img src="assets/logo.png" alt="Logo">
+        </button>
+        <div class="mobile-header-actions">
+            <button class="mobile-icon-btn" onclick="toggleToolsMenu()">
+                <i data-lucide="more-horizontal"></i>
+            </button>
+            <button class="mobile-icon-btn" onclick="toggleNotificationsMenu()">
+                <i data-lucide="bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="mobile-icon-btn" onclick="toggleUserMenu()">
+                <i data-lucide="user"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hamburger Button (visible 768px-1024px) -->
+    <button class="hamburger-btn" onclick="toggleMobileSidebar()">
+        <i data-lucide="menu"></i>
+    </button>
+
+    <!-- Sidebar Backdrop (tablet) -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar()"></div>
+
+    <div class="d-flex vh-100 overflow-hidden">
+        <!-- Main Sidebar -->
+        <div id="mainSidebar" class="sidebar-main">
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <button class="logo-button" onclick="navigateTo('dashboard')">
+                    <img src="assets/logo.png" alt="Logo">
+                </button>
+            </div>
+
+            <!-- Navigation Items - Scrollable -->
+            <div class="sidebar-nav-scroll">
+                <div class="sidebar-nav">
+                    <!-- Dashboard -->
+                    <button class="nav-button active" data-page="dashboard" onclick="handleNavClick('dashboard')">
+                        <div class="nav-icon-wrapper">
+                            <i data-lucide="layout-dashboard" class="nav-icon"></i>
+                        </div>
+                        <span class="nav-label">Dashboard</span>
+                    </button>
+
+                    <!-- Imports -->
+                    <button class="nav-button" data-page="imports" onclick="handleNavClick('imports')">
+                        <div class="nav-icon-wrapper">
+                            <i data-lucide="download" class="nav-icon"></i>
+                        </div>
+                        <span class="nav-label">Imports</span>
+                    </button>
+
+                    <!-- Transactions -->
+                    <button class="nav-button" data-page="transactions" onclick="handleNavClick('transactions')">
+                        <div class="nav-icon-wrapper">
+                            <i data-lucide="receipt-text" class="nav-icon"></i>
+                        </div>
+                        <span class="nav-label">Transactions</span>
+                    </button>
+
+                    <!-- Analysis -->
+                    <button class="nav-button" data-page="analysis" onclick="handleNavClick('analysis')">
+                        <div class="nav-icon-wrapper">
+                            <i data-lucide="bar-chart-3" class="nav-icon"></i>
+                        </div>
+                        <span class="nav-label">Analysis</span>
+                    </button>
+
+                    <!-- Tax Reports -->
+                    <button class="nav-button" data-page="taxReports" onclick="handleNavClick('taxReports')">
+                        <div class="nav-icon-wrapper">
+                            <i data-lucide="file-bar-chart-2" class="nav-icon"></i>
+                        </div>
+                        <span class="nav-label">Tax Reports</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Icons -->
+            <div class="sidebar-bottom">
+                <!-- Tools -->
+                <button class="bottom-icon-button" onclick="toggleToolsMenu()">
+                    <i data-lucide="more-horizontal" class="bottom-icon"></i>
+                </button>
+
+                <!-- Notifications -->
+                <button class="bottom-icon-button position-relative" onclick="toggleNotificationsMenu()">
+                    <i data-lucide="bell" class="bottom-icon"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <!-- User Profile -->
+                <button class="bottom-icon-button" onclick="toggleUserMenu()">
+                    <i data-lucide="user" class="bottom-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Analysis Sidebar -->
+        <div id="analysisSidebar" class="sidebar-analysis">
+            <div class="analysis-content">
+                <!-- Header -->
+                <div class="analysis-header">
+                    <div class="d-flex align-items-center gap-3">
+                        <i data-lucide="bar-chart-3" class="analysis-icon" style="color: #388BF3"></i>
+                        <h2 class="analysis-title">Analysis</h2>
+                    </div>
+                    <button class="btn-close-analysis" onclick="closeAnalysisSidebar()">
+                        <i data-lucide="x" style="width: 20px; height: 20px; color: #6b7280"></i>
+                    </button>
+                </div>
+
+                <!-- Menu Sections -->
+                <div class="analysis-sections">
+                    <!-- PORTFOLIO Section -->
+                    <div class="analysis-section">
+                        <button class="analysis-section-header" data-bs-toggle="collapse" data-bs-target="#portfolioSection">
+                            <div class="d-flex align-items-center gap-2">
+                                <i data-lucide="wallet" style="width: 16px; height: 16px; color: #0b253e"></i>
+                                <h3 class="section-title">PORTFOLIO</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="chevron" style="width: 16px; height: 16px; color: #0b253e"></i>
+                        </button>
+                        <div id="portfolioSection" class="collapse show">
+                            <div class="analysis-items">
+                                <button class="analysis-item" onclick="selectAnalysisPage('current-balance')">Current Balance</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('daily-balance')">Daily Balance</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('balance-by-exchange')">Balance by Exchange</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('balance-by-currency')">Balance by Currency</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('coins-by-exchange')">Coins by Exchange</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('nft-center')">NFT Center</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TRANSACTIONS Section -->
+                    <div class="analysis-section">
+                        <button class="analysis-section-header collapsed" data-bs-toggle="collapse" data-bs-target="#transactionsSection">
+                            <div class="d-flex align-items-center gap-2">
+                                <i data-lucide="arrow-left-right" style="width: 16px; height: 16px; color: #0b253e"></i>
+                                <h3 class="section-title">TRANSACTIONS</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="chevron" style="width: 16px; height: 16px; color: #0b253e"></i>
+                        </button>
+                        <div id="transactionsSection" class="collapse">
+                            <div class="analysis-items">
+                                <button class="analysis-item" onclick="selectAnalysisPage('trade-statistics')">Trade Statistics</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('trade-list')">Trade List</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('trade-prices')">Trade Prices</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('trading-fees')">Trading Fees</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('number-of-trades')">Number of Trades</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('trade-analysis')">Trade Analysis</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('double-entry-list')">Double-Entry List</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GAINS & TAX Section -->
+                    <div class="analysis-section">
+                        <button class="analysis-section-header collapsed" data-bs-toggle="collapse" data-bs-target="#gainsSection">
+                            <div class="d-flex align-items-center gap-2">
+                                <i data-lucide="trending-up" style="width: 16px; height: 16px; color: #0b253e"></i>
+                                <h3 class="section-title">GAINS & TAX</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="chevron" style="width: 16px; height: 16px; color: #0b253e"></i>
+                        </button>
+                        <div id="gainsSection" class="collapse">
+                            <div class="analysis-items">
+                                <button class="analysis-item" onclick="selectAnalysisPage('realized-unrealized-gains')">Realized & Unrealized Gains</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('tax-privileged-coins')">Tax-Privileged Coins (Short & Long)</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('roll-forward-audit')">Roll Forward / Audit Report</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('average-purchase-prices')">Average Purchase Prices</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CHECKS Section -->
+                    <div class="analysis-section">
+                        <button class="analysis-section-header collapsed" data-bs-toggle="collapse" data-bs-target="#checksSection">
+                            <div class="d-flex align-items-center gap-2">
+                                <i data-lucide="clipboard-check" style="width: 16px; height: 16px; color: #0b253e"></i>
+                                <h3 class="section-title">CHECKS</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="chevron" style="width: 16px; height: 16px; color: #0b253e"></i>
+                        </button>
+                        <div id="checksSection" class="collapse">
+                            <div class="analysis-items">
+                                <button class="analysis-item" onclick="selectAnalysisPage('balance-check')">Balance Check</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('missing-transactions')">Missing Transactions</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('duplicate-transactions')">Duplicate Transactions</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('validate-transactions')">Validate Transactions</button>
+                                <button class="analysis-item" onclick="selectAnalysisPage('transaction-flow-report')">Transaction Flow Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="mainContent" class="main-content-wrapper">
+            <!-- Notification Banner - Pushes Content Down -->
+            <div id="notificationBanner" class="notification-banner hidden">
+                <div class="banner-content">
+                    <div class="banner-icon">
+                        <i data-lucide="info" class="banner-icon-svg"></i>
+                    </div>
+                    <div class="banner-message">
+                        <span id="bannerText">Banner message goes here</span>
+                    </div>
+                    <div class="banner-action">
+                        <button id="bannerActionBtn" class="banner-btn-action">Action</button>
+                    </div>
+                    <button id="bannerClose" class="banner-btn-close">
+                        <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Page (Default) -->
+            <div id="page-dashboard" class="page-content active">
+                <div class="content-card">
+                    <div class="content-inner">
+                        <h1 class="page-heading">Dashboard</h1>
+                        <p class="text-muted">This is the dashboard page placeholder.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Imports Page -->
+            <div id="page-imports" class="page-content">
+                <div class="content-card">
+                    <div class="content-inner">
+                        <h1 class="page-heading">Imports</h1>
+                        <p class="text-muted">This is the imports page placeholder.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Page -->
+            <div id="page-transactions" class="page-content">
+                <div class="content-card">
+                    <div class="content-inner">
+                        <h1 class="page-heading">Transactions</h1>
+                        <p class="text-muted">This is the transactions page placeholder.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Reports Page -->
+            <div id="page-taxReports" class="page-content">
+                <div class="content-card">
+                    <div class="content-inner">
+                        <h1 class="page-heading">Tax Reports</h1>
+                        <p class="text-muted">This is the tax reports page placeholder.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Pages (Dynamic) -->
+            <div id="page-analysis" class="page-content">
+                <div class="content-card">
+                    <div class="content-inner">
+                        <h1 id="analysisPageTitle" class="page-heading">Analysis</h1>
+                        <p class="text-muted">Select an analysis option from the sidebar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Menu -->
+    <div id="userMenu" class="popup-menu">
+        <button class="mobile-menu-close" onclick="toggleUserMenu()">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="popup-menu-content user-menu-content">
+            <div class="user-menu-profile">
+                <div class="user-menu-name">John Doe</div>
+                <div class="user-menu-email">john.doe@example.com</div>
+            </div>
+            <div class="popup-menu-items">
+                <button class="popup-menu-item">
+                    <i data-lucide="settings" style="width: 20px; height: 20px; color: #6b7a8e; stroke-width: 1.5"></i>
+                    <span>Account Settings</span>
+                </button>
+                <button class="popup-menu-item">
+                    <i data-lucide="users" style="width: 20px; height: 20px; color: #6b7a8e; stroke-width: 1.5"></i>
+                    <span>Refer & Earn</span>
+                </button>
+                <button class="popup-menu-item" onclick="openLanguageSelector()">
+                    <i data-lucide="languages" style="width: 20px; height: 20px; color: #6b7a8e; stroke-width: 1.5"></i>
+                    <span>Language</span>
+                </button>
+                <button class="popup-menu-item" id="darkModeToggle" onclick="toggleDarkMode()">
+                    <i data-lucide="moon" id="darkModeIcon" style="width: 20px; height: 20px; color: #6b7a8e; stroke-width: 1.5"></i>
+                    <span>Dark Mode</span>
+                </button>
+                <button class="popup-menu-item">
+                    <i data-lucide="log-out" style="width: 20px; height: 20px; color: #6b7a8e; stroke-width: 1.5"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+            <div class="user-menu-upgrade">
+                <div class="upgrade-card">
+                    <div class="upgrade-text">
+                        Your current plan: <strong>Free</strong>
+                    </div>
+                    <button class="btn-upgrade">
+                        <i data-lucide="crown" style="width: 20px; height: 20px; stroke-width: 2"></i>
+                        Upgrade Account
+                    </button>
+                    <div class="upgrade-price">starting from €39/year</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Submenu -->
+    <div id="languageSubmenu" class="popup-menu language-submenu">
+        <button class="mobile-menu-close" onclick="toggleLanguageMenu()">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="popup-menu-content">
+            <div class="language-menu-header">
+                <h3>Select your language</h3>
+            </div>
+            <div class="language-submenu-list">
+                <button class="language-submenu-item active" onclick="selectLanguage('en', 'English')">
+                    <span>English</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('de', 'Deutsch')">
+                    <span>Deutsch</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('es', 'Español')">
+                    <span>Español</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('fr', 'Français')">
+                    <span>Français</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('it', 'Italiano')">
+                    <span>Italiano</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('pl', 'Polski')">
+                    <span>Polski</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('pt', 'Português')">
+                    <span>Português</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('hi', 'भारतीय')">
+                    <span>भारतीय</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('ru', 'Русский')">
+                    <span>Русский</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('fi', 'Suomi')">
+                    <span>Suomi</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('tr', 'Türkçe')">
+                    <span>Türkçe</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('vi', 'Tiếng Việt')">
+                    <span>Tiếng Việt</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('ko', '한국어')">
+                    <span>한국어</span>
+                </button>
+                <button class="language-submenu-item" onclick="selectLanguage('zh', '中文')">
+                    <span>中文</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Menu -->
+    <div id="notificationsMenu" class="popup-menu">
+        <button class="mobile-menu-close" onclick="toggleNotificationsMenu()">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="popup-menu-content notifications-content">
+            <div class="notifications-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="notifications-title">Notifications</span>
+                    <span class="notification-count">3</span>
+                </div>
+            </div>
+            <div class="notifications-list">
+                <div class="notification-item">
+                    <div class="notification-dot api"></div>
+                    <div class="notification-content">
+                        <div class="notification-message">9 new Bitget transactions were imported</div>
+                        <div class="notification-meta">03.10.2025 02:21 | API Import</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-dot wallet"></div>
+                    <div class="notification-content">
+                        <div class="notification-message">18 new ETH transactions were imported</div>
+                        <div class="notification-meta">03.10.2025 00:51 | Wallet Import</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-dot wallet"></div>
+                    <div class="notification-content">
+                        <div class="notification-message">37546 new SOL transactions were imported</div>
+                        <div class="notification-meta">02.10.2025 23:08 | Wallet Import</div>
+                    </div>
+                </div>
+                <div class="notification-item read">
+                    <div class="notification-dot wallet"></div>
+                    <div class="notification-content">
+                        <div class="notification-message">25337 new SOL transactions were imported</div>
+                        <div class="notification-meta">01.10.2025 22:40 | Wallet Import</div>
+                    </div>
+                </div>
+                <div class="notification-item read">
+                    <div class="notification-dot api"></div>
+                    <div class="notification-content">
+                        <div class="notification-message">793 new SOL transactions were imported</div>
+                        <div class="notification-meta">01.10.2025 22:40 | API Import</div>
+                    </div>
+                </div>
+                <div class="notification-item read">
+                    <div class="notification-dot wallet"></div>
+                    <div class="notification-content">
+                        <div class="notification-message">540 new SOL transactions were imported</div>
+                        <div class="notification-meta">01.10.2025 22:40 | Wallet Import</div>
+                    </div>
+                </div>
+            </div>
+            <div class="notifications-footer">
+                <button class="btn-view-all">View All Notifications</button>
+                <button class="btn-mark-read" onclick="markAllAsRead()">
+                    <i data-lucide="check-check" style="width: 20px; height: 20px; color: #388bf3; stroke-width: 2"></i>
+                    Mark All as read
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tools Menu -->
+    <div id="toolsMenu" class="popup-menu">
+        <button class="mobile-menu-close" onclick="toggleToolsMenu()">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="popup-menu-content tools-content">
+            <div class="tools-grid">
+                <button class="tools-grid-item">
+                    <i data-lucide="trending-up" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Coin Trends</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="bar-chart-3" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Coin Charts</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="line-chart" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Analysis</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="dollar-sign" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Price Calculator</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="shield-alert" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Spam Center</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="database" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Backups</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="users" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">User Stats</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="edit-3" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Portfolio Simulator</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="share-2" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Share Portfolio</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="smartphone" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">Mobile App</span>
+                </button>
+                <button class="tools-grid-item">
+                    <i data-lucide="key" class="tools-grid-icon"></i>
+                    <span class="tools-grid-label">API</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Button -->
+    <div id="chatbotButton" class="chatbot-button" onclick="toggleChatbot()">
+        <i data-lucide="message-circle" style="width: 28px; height: 28px; color: white; stroke-width: 2"></i>
+    </div>
+
+    <!-- Help Menu (Question Mark Button) -->
+    <div id="helpButton" class="help-button" onclick="toggleHelpMenu()">
+        <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+        </svg>
+    </div>
+
+    <!-- Help Menu Popup -->
+    <div id="helpMenu" class="popup-menu help-menu-popup">
+        <button class="mobile-menu-close" onclick="toggleHelpMenu()">
+            <i data-lucide="x"></i>
+        </button>
+        <div class="popup-menu-content help-menu-content">
+            <div class="help-menu-items">
+                <button class="help-menu-item">
+                    <i data-lucide="message-circle" style="width: 24px; height: 24px; color: #3B82F6; stroke-width: 2"></i>
+                    <span>Ask our experts</span>
+                </button>
+                <button class="help-menu-item">
+                    <i data-lucide="help-circle" style="width: 24px; height: 24px; color: #3B82F6; stroke-width: 2"></i>
+                    <span>Support</span>
+                </button>
+                <button class="help-menu-item">
+                    <i data-lucide="lightbulb" style="width: 24px; height: 24px; color: #3B82F6; stroke-width: 2"></i>
+                    <span>Latest Updates</span>
+                    <span class="help-badge">5</span>
+                </button>
+                <button class="help-menu-item">
+                    <i data-lucide="file-text" style="width: 24px; height: 24px; color: #3B82F6; stroke-width: 2"></i>
+                    <span>Blog</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Service Floating Card -->
+    <div id="fullServiceCard" class="full-service-card" style="display: none;">
+        <button class="full-service-close" onclick="closeFullServiceCard()">
+            <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+        </button>
+        <div class="full-service-header">
+            <div class="full-service-icon">
+                <i data-lucide="headphones" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div class="full-service-title">Need a hand?</div>
+        </div>
+        <div class="full-service-content">
+            <p>Our experts fix issues and optimize your account.</p>
+        </div>
+        <div class="full-service-footer">
+            <button class="full-service-cta" onclick="window.location.href='/full-service'">
+                Get Expert Help
+            </button>
+        </div>
+    </div>
+
+    <!-- Use Case Selector - Bottom Center -->
+    <div class="banner-demo-controls">
+        <button onclick="showBanner('trial')" title="7-day trial started">Trial</button>
+        <button onclick="showBanner('almostLimit')" title="Almost reached transaction limit">Almost Limit</button>
+        <button onclick="showBanner('almostExpire')" title="Trial expiring soon">Expire Soon</button>
+        <button onclick="showBanner('reachedLimit')" title="Transaction limit reached">Reached</button>
+        <button onclick="showFullServiceCard()" title="Full-Service expert help available">Full-Service</button>
+        <button onclick="hideBanner()" title="Hide banner">×</button>
+    </div>
+
+    <!-- Backdrop for all menus -->
+    <div id="menuBackdrop" class="menu-backdrop"></div>
+
+    <!-- Bootstrap 5.3.0 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <!-- Mobile Bottom Navigation (visible < 768px) -->
+    <div class="mobile-bottom-nav">
+        <button class="mobile-nav-item active" data-page="dashboard" onclick="handleMobileNavClick('dashboard')">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+        </button>
+        <button class="mobile-nav-item" data-page="imports" onclick="handleMobileNavClick('imports')">
+            <i data-lucide="download"></i>
+            <span>Imports</span>
+        </button>
+        <button class="mobile-nav-item" data-page="transactions" onclick="handleMobileNavClick('transactions')">
+            <i data-lucide="receipt-text"></i>
+            <span>Transactions</span>
+        </button>
+        <button class="mobile-nav-item" data-page="analysis" onclick="handleMobileNavClick('analysis')">
+            <i data-lucide="bar-chart-3"></i>
+            <span>Analysis</span>
+        </button>
+        <button class="mobile-nav-item" data-page="taxReports" onclick="handleMobileNavClick('taxReports')">
+            <i data-lucide="file-bar-chart-2"></i>
+            <span>Tax Reports</span>
+        </button>
+    </div>
+
+    <script src="js/sidebar.js"></script>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- CoinTracking Help Widget - START -->
+    <!-- This is a completely self-contained widget that can be easily moved to any page -->
+    <link rel="stylesheet" href="css/bootstrap/help-widget.css">
+    <div id="ct-help-widget-container"></div>
+    <script src="js/help-widget.js"></script>
+    <!-- CoinTracking Help Widget - END -->
+</body>
+</html>
